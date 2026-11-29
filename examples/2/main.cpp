@@ -1,4 +1,5 @@
 #include <iostream>
+#include <fstream>
 #include <bdd.h>
 
 int main()
@@ -17,4 +18,8 @@ int main()
   bdd g = a1 & b1 | a2 & b2 | a3 & b3;
 
   std::cout << "a1 < a2 < a3 < b1 < b2 < b3: " << bdd_nodecount(g) << " nodes\n";
+
+  std::ofstream file("bdd1.txt");
+  file << bdddot << g << '\n';
+  file.close();
 }
