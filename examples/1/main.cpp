@@ -3,9 +3,9 @@
 
 int main()
 {
-  bdd_init (100, 10);
+  bdd_init(100, 10);
 
-  bdd_setvarnum(3);
+  bdd_setvarnum(2);
 
   bdd x0 = bdd_ithvar(0);
   bdd x1 = bdd_ithvar(1);
