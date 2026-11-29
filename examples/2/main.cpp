@@ -4,7 +4,8 @@
 
 int main()
 {
-  bdd_init(1000, 100);
+  bdd_init(10000, 1000);
+  bdd_gbc_hook(nullptr);
 
   bdd_setvarnum(6);
 
@@ -22,4 +23,12 @@ int main()
   std::ofstream file("bdd1.txt");
   file << bdddot << g << '\n';
   file.close();
+
+  bdd_swapvar(1, 3);
+  bdd_swapvar(2, 1);
+  bdd_swapvar(2, 4);
+
+  std::cout << "a1 < b1 < a2 < b2 < a3 < b3: " << bdd_nodecount(g) << " nodes\n";
+
+  bdd_done();
 }
