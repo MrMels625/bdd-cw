@@ -20,15 +20,23 @@ int main()
 
   std::cout << "a1 < a2 < a3 < b1 < b2 < b3: " << bdd_nodecount(g) << " nodes\n";
 
-  std::ofstream file("bdd1.txt");
-  file << bdddot << g << '\n';
-  file.close();
+  {
+    std::ofstream file("bdd1.txt");
+    file << bdddot << g << '\n';
+    file.close();
+  }
 
   bdd_swapvar(1, 3);
   bdd_swapvar(2, 1);
   bdd_swapvar(2, 4);
 
   std::cout << "a1 < b1 < a2 < b2 < a3 < b3: " << bdd_nodecount(g) << " nodes\n";
+
+  {
+    std::ofstream file ("bdd2.txt");
+    file << bdddot << g << '\n';
+    file.close();
+  }
 
   bdd_done();
 }
