@@ -2,6 +2,17 @@
 #include <fstream>
 #include <bdd.h>
 
+std::ofstream allsat("allsat.txt");
+
+void fun(char* varset, int size)
+{
+  for (size_t i = 0; i < size; ++i)
+  {
+    allsat << (varset[i] < 0 ? 'X' : (char)('0' + varset[i]));
+  }
+  allsat << '\n';
+}
+
 int main()
 {
   bdd_init(10000, 1000);
@@ -43,6 +54,12 @@ int main()
     file << bdd_satcount(g) << " sats:\n";
     file << bddset << g << '\n';
     file.close();
+  }
+
+  {
+    allsat << bdd_satcount(g) << " sats:\n";
+    bdd_allsat(g, fun);
+    allsat.close();
   }
 
   bdd_done();
