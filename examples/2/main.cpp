@@ -38,5 +38,12 @@ int main()
     file.close();
   }
 
+  {
+    std::ofstream file("set.txt");
+    file << bdd_satcount(g) << " sats:\n";
+    file << bddset << g << '\n';
+    file.close();
+  }
+
   bdd_done();
 }
